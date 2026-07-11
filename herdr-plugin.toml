@@ -1,0 +1,10 @@
+id = "tanshio.worktreeinclude"
+name = "worktreeinclude"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Copy gitignored files matching .worktreeinclude into newly created worktrees"
+platforms = ["macos", "linux"]
+
+[[events]]
+on = "worktree.created"
+command = ["bash", "copy-worktreeinclude.sh"]
