@@ -42,6 +42,8 @@ for path in sys.argv[1:]:
 
 repo_root=$(get_field data.workspace.worktree.repo_root repo_root)
 checkout=$(get_field data.workspace.worktree.checkout_path data.worktree.path checkout_path)
+repo_root="${repo_root%/}"
+checkout="${checkout%/}"
 
 if [ -z "$repo_root" ] || [ -z "$checkout" ]; then
   echo "could not read repo_root/checkout_path from payload; see payload above"
